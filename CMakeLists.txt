@@ -36,6 +36,7 @@ target_sources(${PROJECT_NAME} PRIVATE
         src/core/io/PWM.cpp
         src/core/io/UART.cpp
         src/core/io/SPI.cpp
+        src/core/io/I2S.cpp
         src/core/io/types/CANMessage.cpp
         src/core/dev/button.cpp
         src/core/dev/Encoder.cpp
@@ -61,6 +62,8 @@ if(COMPDEFS MATCHES "(.*)STM32F3xx(.*)")
     src/core/io/platform/f3xx/SPIf3xx.cpp
     src/core/dev/platform/f3xx/IWDGf3xx.cpp
     src/core/dev/platform/f3xx/RTCf3xx.cpp
+
+
     )
 elseif(COMPDEFS MATCHES "(.*)STM32F4xx(.*)")
     target_sources(${PROJECT_NAME} PRIVATE
@@ -73,6 +76,7 @@ elseif(COMPDEFS MATCHES "(.*)STM32F4xx(.*)")
     src/core/io/platform/f4xx/PWMf4xx.cpp
     src/core/io/platform/f4xx/UARTf4xx.cpp
     src/core/io/platform/f4xx/SPIf4xx.cpp
+    src/core/io/platform/f4xx/I2Sf4xx.cpp
     src/core/dev/platform/f4xx/IWDGf4xx.cpp
     src/core/dev/platform/f4xx/RTCf4xx.cpp
     src/core/dev/platform/f4xx/Timerf4xx.cpp)

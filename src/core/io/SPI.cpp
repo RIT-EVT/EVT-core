@@ -9,6 +9,7 @@
     return CONCAT(status, __LINE__)
 
 namespace core::io {
+enum class Pin;
 
 SPI::SPI(GPIO* CSPins[], uint8_t pinLength, Pin sckPin, Pin mosiPin, Pin misoPin)
     : sckPin(sckPin), mosiPin(mosiPin), misoPin(misoPin), CSPinsLength(pinLength) {
