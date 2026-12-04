@@ -3,8 +3,8 @@
 
     #include <cstdint>
 
+#include "io/USB/UsbDevice.hpp"
 #include "io/USB/UsbOtg.hpp"
-#include "io/USB/USBDevice.hpp"
 #include <core/io/ADC.hpp>
 #include <core/io/CAN.hpp>
 #include <core/io/GPIO.hpp>
@@ -64,9 +64,9 @@
     #include <core/io/platform/f4xx/PWMf4xx.hpp>
     #include <core/io/platform/f4xx/SPIf4xx.hpp>
     #include <core/io/platform/f4xx/UARTf4xx.hpp>
+    #include <core/io/platform/f4xx/USB/UsbDevicef4xx.hpp>
     #include <core/io/platform/f4xx/USB/UsbOtgf4xx.hpp>
-    #include <core/io/platform/f4xx/USB/USBDevicef4xx.hpp>
-        #include <core/platform/f4xx/stm32f4xx.hpp>
+    #include <core/platform/f4xx/stm32f4xx.hpp>
 
     #ifdef STM32F469xx
         #define SDRAM_SUPPORTED
@@ -355,9 +355,9 @@ SDRAM& getSDRAM(const SDRAM::SDRAMInitConfig& initConfig, const SDRAM::SDRAMTimi
 
 #ifdef USB_SUPPORTED
 template<uintptr_t usbOtgAddress>
-rtos::usb::USBDevice& getUSBDevice(const UsbOtg::UsbOtgInitConfig& initConfig) {
+rtos::usb::UsbDevice& getUSBDevice(const UsbOtg::UsbOtgInitConfig& initConfig) {
     #ifdef STM32F4xx
-    static rtos::usb::USBDevicef4xx usbDevice(initConfig, reinterpret_cast<PCD_TypeDef*>(usbOtgAddress));
+    static rtos::usb::UsbDevicef4xx usbDevice(initConfig, reinterpret_cast<PCD_TypeDef*>(usbOtgAddress));
     return usbDevice;
     #endif
 }

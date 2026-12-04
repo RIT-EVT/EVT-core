@@ -1,4 +1,4 @@
-#include <core/io/platform/f4xx/USB/USBDevicef4xx.hpp>
+#include <core/io/platform/f4xx/USB/UsbDevicef4xx.hpp>
 
 extern "C" {
 #include "ux_dcd_stm32.h"
@@ -6,10 +6,10 @@ extern "C" {
 
 namespace core::rtos::usb {
 
-USBDevicef4xx::USBDevicef4xx(const io::UsbOtg::UsbOtgInitConfig& initConfig, PCD_TypeDef* usbOtgDevice)
+UsbDevicef4xx::UsbDevicef4xx(const io::UsbOtg::UsbOtgInitConfig& initConfig, PCD_TypeDef* usbOtgDevice)
     : usbOtg(initConfig, usbOtgDevice) {}
 
-void USBDevicef4xx::deviceThreadEntry() {
+void UsbDevicef4xx::deviceThreadEntry() {
     usbOtg.init(); //Usb Otg init
 
     PCD_HandleTypeDef usbInit = usbOtg.getUsbInit();

@@ -19,7 +19,7 @@ constexpr uint32_t APPLICATION_THREAD_AUTOSTART = true;
 
 namespace core::rtos::usb {
 
-class USBDevice : public Initializable {
+class UsbDevice : public Initializable {
 
 public:
 
@@ -30,18 +30,18 @@ public:
         TIMEOUT = 0x03U,
     };
 
-    virtual ~USBDevice() = default;
+    virtual ~UsbDevice() = default;
 
-    USBDevice();
+    UsbDevice();
 
     TXError init(BytePoolBase& pool) override;
 
-    Thread<USBDevice*>* getDeviceThread();
+    Thread<UsbDevice*>* getDeviceThread();
 
 private:
-    static VOID deviceThreadEntryTrampoline(USBDevice* device);
+    static VOID deviceThreadEntryTrampoline(UsbDevice* device);
     virtual void deviceThreadEntry() = 0;
-    Thread<USBDevice*> deviceThread;
+    Thread<UsbDevice*> deviceThread;
 };
 
 }

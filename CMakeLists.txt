@@ -163,9 +163,10 @@ if(USE_RTOS)
             src/core/rtos/tsio/ThreadUART.cpp
 
             src/core/io/USB/ux_device_descriptors.cpp
-            src/core/io/USB/USBDevice.cpp
-            src/core/io/USB/USBDeviceCDCACM.cpp
-            src/core/io/platform/f4xx/USB/USBDevicef4xx.cpp
+            src/core/io/USB/UsbDevice.cpp
+            src/core/io/USB/UsbDeviceClass.cpp
+            src/core/io/USB/UsbDeviceCDCACM.cpp
+            src/core/io/platform/f4xx/USB/UsbDevicef4xx.cpp
             src/core/io/platform/f4xx/USB/UsbOtgf4xx.cpp
     )
 

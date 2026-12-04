@@ -1,17 +1,17 @@
-#include <core/io/USB/USBDevice.hpp>
+#include <core/io/USB/UsbDevice.hpp>
 
 #include <core/io/USB/ux_device_descriptors.hpp>
 #include <ux_api.h>
 
 namespace core::rtos::usb {
 
-USBDevice::USBDevice()
+UsbDevice::UsbDevice()
     : Initializable((char*) "USB Device"),
       deviceThread((char*) "Device Thread", deviceThreadEntryTrampoline, this, APPLICATION_THREAD_STACK_SIZE,
                    APPLICATION_THREAD_PRIORITY, APPLICATION_THREAD_PREEMPT_THRESHOLD, APPLICATION_THREAD_TIME_SLICE,
                    APPLICATION_THREAD_AUTOSTART) {}
 
-TXError USBDevice::init(BytePoolBase& pool) {
+TXError UsbDevice::init(BytePoolBase& pool) {
     void* usbMemoryBlockPointer;
 
     TXError TXstatus = pool.allocateMemory(DEVICE_MEMORY_STACK_SIZE, TXW_NO_WAIT, &usbMemoryBlockPointer);
@@ -55,11 +55,11 @@ TXError USBDevice::init(BytePoolBase& pool) {
     return TXE_SUCCESS;
 }
 
-Thread<USBDevice*>* USBDevice::getDeviceThread() {
+Thread<UsbDevice*>* UsbDevice::getDeviceThread() {
     return &deviceThread;
 }
 
-void USBDevice::deviceThreadEntryTrampoline(USBDevice* device) {
+void UsbDevice::deviceThreadEntryTrampoline(UsbDevice* device) {
     device->deviceThreadEntry();
 }
 

@@ -1,7 +1,7 @@
 #ifndef CUI_USBDEVICECDCACM_HPP
 #define CUI_USBDEVICECDCACM_HPP
 
-#include "USBDevice.hpp"
+#include "UsbDevice.hpp"
 #include "UsbDeviceClass.hpp"
 #include "core/rtos/EventFlags.hpp"
 #include "core/rtos/Queue.hpp"
@@ -28,7 +28,7 @@ constexpr uint32_t READ_WRITE_QUEUE_SIZE = 64;
 
 constexpr uint32_t DEVICE_CONNECTION_MASK = 0x01;
 
-class USBDeviceCDCACM : public UsbDeviceClass {
+class UsbDeviceCDCACM : public UsbDeviceClass {
 
 public:
     struct ReadWriteThreadArgs {
@@ -37,7 +37,7 @@ public:
         uint32_t messageSize;
     };
 
-    USBDeviceCDCACM(uint8_t readQueueMessageSize, uint8_t writeQueueMessageSize, USBDevice& device);
+    UsbDeviceCDCACM(uint8_t readQueueMessageSize, uint8_t writeQueueMessageSize, UsbDevice& device);
 
     TXError init(BytePoolBase& pool) override;
 
@@ -53,7 +53,7 @@ public:
     static void writeThreadEntry(ReadWriteThreadArgs* args);
 
 private:
-    USBDevice& device;
+    UsbDevice& device;
 
     static EventFlags eventFlags;
 

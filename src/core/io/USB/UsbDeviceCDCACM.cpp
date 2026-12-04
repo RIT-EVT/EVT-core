@@ -1,4 +1,4 @@
-#include <core/io/USB/USBDeviceCDCACM.hpp>
+#include <core/io/USB/UsbDeviceCDCACM.hpp>
 
 #include "core/dev/Encoder.hpp"
 #include "core/io/USB/ux_device_descriptors.hpp"
@@ -7,10 +7,10 @@
 
 namespace core::rtos::usb {
 
-EventFlags USBDeviceCDCACM::eventFlags = EventFlags((char *) "CDC ACM Connection Flag");
-UX_SLAVE_CLASS_CDC_ACM* USBDeviceCDCACM::cdcAcmInstance = nullptr;
+EventFlags UsbDeviceCDCACM::eventFlags = EventFlags((char *) "CDC ACM Connection Flag");
+UX_SLAVE_CLASS_CDC_ACM* UsbDeviceCDCACM::cdcAcmInstance = nullptr;
 
-USBDeviceCDCACM::USBDeviceCDCACM(uint8_t readQueueMessageSize, uint8_t writeQueueMessageSize, USBDevice& device)
+UsbDeviceCDCACM::UsbDeviceCDCACM(uint8_t readQueueMessageSize, uint8_t writeQueueMessageSize, UsbDevice& device)
     : UsbDeviceClass(device), device(device),
       readQueue((char*) "USB Read Queue", readQueueMessageSize, READ_WRITE_QUEUE_SIZE),
       writeQueue((char*) "UQueueSB Write Queue", writeQueueMessageSize, READ_WRITE_QUEUE_SIZE),
@@ -22,7 +22,7 @@ USBDeviceCDCACM::USBDeviceCDCACM(uint8_t readQueueMessageSize, uint8_t writeQueu
                   WRITE_THREAD_PRIORITY, WRITE_THREAD_PREEMPT_THRESHOLD, WRITE_THREAD_TIME_SLICE,
                   WRITE_THREAD_AUTOSTART) {}
 
-TXError USBDeviceCDCACM::init(BytePoolBase& pool) {
+TXError UsbDeviceCDCACM::init(BytePoolBase& pool) {
 
     TXError TXstatus = device.init(pool);
     if (TXstatus != TX_SUCCESS) {
@@ -57,25 +57,25 @@ TXError USBDeviceCDCACM::init(BytePoolBase& pool) {
 
 }
 
-TXError USBDeviceCDCACM::read(void* destination, uint32_t waitOption) {
+TXError UsbDeviceCDCACM::read(void* destination, uint32_t waitOption) {
     return readQueue.receive(destination, waitOption);
 }
 
-TXError USBDeviceCDCACM::write(void* destination, uint32_t waitOption) {
+TXError UsbDeviceCDCACM::write(void* destination, uint32_t waitOption) {
     return writeQueue.send(destination, waitOption);
 }
 
-void USBDeviceCDCACM::cdcAcmActivate(void* cdc_acm_instance) {
+void UsbDeviceCDCACM::cdcAcmActivate(void* cdc_acm_instance) {
     cdcAcmInstance = static_cast<UX_SLAVE_CLASS_CDC_ACM*> (cdc_acm_instance);
     eventFlags.set(DEVICE_CONNECTION_MASK);
 }
 
-void USBDeviceCDCACM::cdcAcmDeactivate(void* cdc_acm_instance) {
+void UsbDeviceCDCACM::cdcAcmDeactivate(void* cdc_acm_instance) {
     cdcAcmInstance = nullptr;
     eventFlags.clear(DEVICE_CONNECTION_MASK);
 }
 
-void USBDeviceCDCACM::cdcAcmParameterChange(void* cdc_acm_instance) {
+void UsbDeviceCDCACM::cdcAcmParameterChange(void* cdc_acm_instance) {
     cdcAcmInstance = static_cast<UX_SLAVE_CLASS_CDC_ACM*> (cdc_acm_instance);
     ULONG lineState;
 
@@ -84,12 +84,13 @@ void USBDeviceCDCACM::cdcAcmParameterChange(void* cdc_acm_instance) {
 
     if (status & UX_SLAVE_CLASS_CDC_ACM_LINE_STATE_DTR) { //port is opened
         eventFlags.set(DEVICE_CONNECTION_MASK);
+
     } else {
         eventFlags.clear(DEVICE_CONNECTION_MASK);
     }
 }
 
-void USBDeviceCDCACM::readThreadEntry(ReadWriteThreadArgs* args) {
+void UsbDeviceCDCACM::readThreadEntry(ReadWriteThreadArgs* args) {
     uint32_t flagOutput;
     ULONG actualDataLength;
     UCHAR message;
@@ -102,7 +103,7 @@ void USBDeviceCDCACM::readThreadEntry(ReadWriteThreadArgs* args) {
     }
 }
 
-void USBDeviceCDCACM::writeThreadEntry(ReadWriteThreadArgs* args) {
+void UsbDeviceCDCACM::writeThreadEntry(ReadWriteThreadArgs* args) {
     uint32_t flagOutput;
     ULONG actualDataLength;
     UCHAR message;
