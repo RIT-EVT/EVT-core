@@ -10,6 +10,7 @@ enum class Pin;
 
 class I2S {
 public:
+    //TODO: Verify values
     enum class I2SStatus {
         TIMEOUT = 0,
         BUSY    = 1,
@@ -33,7 +34,10 @@ public:
 
     virtual I2S::I2SStatus write(uint8_t byte) = 0;
 
+    virtual I2S::I2SStatus read(uint8_t* bytes) = 0;
+
     virtual I2S::I2SStatus read(uint8_t* bytes, uint8_t length);
+
 
 private:
     Pin wordSelectPin;
@@ -41,5 +45,13 @@ private:
     Pin sdaPin;
     Pin masterClockPin;
 
+
+protected:
+    static constexpr uint8_t MAX_PINS = 5;
+    uint8_t CSPinsLength;
+    GPIO* CSPins[MAX_PINS] = {};
 };
+};
+
+
 }

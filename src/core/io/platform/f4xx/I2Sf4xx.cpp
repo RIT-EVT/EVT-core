@@ -1,6 +1,6 @@
 #include <core/io/pin.hpp>
 #include <core/io/platform/f4xx/GPIOf4xx.hpp>
-#include <core/io/platform/f4xx/I2Sf4xx.cpp>
+#include <core/io/platform/f4xx/I2Sf4xx.hpp>
 #include <core/utils/log.hpp>
 
 namespace log = core::log;
@@ -18,7 +18,11 @@ void I2Sf4xx::togglePin(GPIO* pin) {
     }
 }
 
-I2Sf4xx::I2Sf4xx(GPIO* CSPins[], uint8_t pinLength, Pin wordSelectPin, Pin sckPin, Pin sdaPin, Pin masterClockPin) {}
+I2Sf4xx::I2Sf4xx(GPIO* CSPins[], uint8_t pinLength, Pin wordSelectPin, Pin sckPin, Pin sdaPin, Pin masterClockPin) :
+    wordSelectPin(wordSelectPin), sckPin(sckPin), sdaPin(sdaPin), masterClockPin(masterClockPin) {
+
+}
+
 
 bool I2Sf4xx::startTransmission(uint8_t device) {
     if (device < CSPinsLength) {
