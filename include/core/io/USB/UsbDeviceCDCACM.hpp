@@ -31,10 +31,16 @@ constexpr uint32_t DEVICE_CONNECTION_MASK = 0x01;
 class UsbDeviceCDCACM : public UsbDeviceClass {
 
 public:
+    struct CallbackContext {
+        UX_SLAVE_CLASS_CDC_ACM_PARAMETER callbacks;
+        UsbDeviceCDCACM* owner;
+    };
+
     struct ReadWriteThreadArgs {
         Queue* messageQueue;
         EventFlags* eventFlags;
         uint32_t messageSize;
+        UsbDeviceCDCACM* device;
     };
 
     UsbDeviceCDCACM(uint8_t readQueueMessageSize, uint8_t writeQueueMessageSize, UsbDevice& device);
@@ -45,17 +51,10 @@ public:
 
     TXError write(void* messagePointer, uint32_t waitOption);
 
-    static void cdcAcmActivate(void *cdc_acm_instance);
-    static void cdcAcmDeactivate(void *cdc_acm_instance);
-    static void cdcAcmParameterChange(void *cdc_acm_instance);
-
-    static void readThreadEntry(ReadWriteThreadArgs* args);
-    static void writeThreadEntry(ReadWriteThreadArgs* args);
-
 private:
     UsbDevice& device;
 
-    static EventFlags eventFlags;
+    EventFlags connectionEventFlags;
 
     Queue readQueue;
     Queue writeQueue;
@@ -66,7 +65,22 @@ private:
     Thread<ReadWriteThreadArgs*> readThread;
     Thread<ReadWriteThreadArgs*> writeThread;
 
-    static UX_SLAVE_CLASS_CDC_ACM* cdcAcmInstance;
+    CallbackContext callbackContext;
+    UX_SLAVE_CLASS_CDC_ACM* cdcAcmInstance;
+
+    static void cdcAcmActivate(void *cdc_acm_instance);
+    static void cdcAcmDeactivate(void *cdc_acm_instance);
+    static void cdcAcmParameterChange(void *cdc_acm_instance);
+
+    void onActivate(void *cdc_acm_instance);
+    void onDeactivate(void *cdc_acm_instance);
+    void onParameterChange(void *cdc_acm_instance);
+
+    static VOID readThreadEntryTrampoline(ReadWriteThreadArgs* args);
+    static VOID writeThreadEntryTrampoline(ReadWriteThreadArgs* args);
+
+    void readThreadEntry(ReadWriteThreadArgs* args);
+    void writeThreadEntry(ReadWriteThreadArgs* args);
 };
 
 }
